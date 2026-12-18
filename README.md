@@ -65,7 +65,7 @@ The data loads once into memory and is cleaned there. "Now" comes from `data/met
 4. **The FAQ search gives no answer rather than a wrong answer.** An entry must cover the rare words of the question. "How much does the programme cost?" gives an empty list, because no FAQ gives the fee (D10).
 5. **A rule refusal is not an access refusal.** A broken rule gives `invalid_request`, and the message names the rule. `forbidden` always means "not your student" (D13).
 
-These are the 5 most important decisions. [DECISIONS.md](DECISIONS.md) has all 15, each with its context, the options I compared and the trade-off.
+These are the 5 most important decisions. [DECISIONS.md](DECISIONS.md) has all 15, each with its context, its reasons and its trade-off.
 
 ## Tests
 
