@@ -17,10 +17,17 @@ The tool layer for the Alcovia AI assistant: an HTTP service with 8 tools that t
 
 **You need:** Python 3.12.
 
+**Set up once:**
+
 ```bash
 python -m venv .venv
 .venv\Scripts\activate            # Windows. macOS or Linux: source .venv/bin/activate
 pip install -r requirements.txt
+```
+
+**Start the service (one command):**
+
+```bash
 uvicorn app.main:app              # http://127.0.0.1:8000
 ```
 
@@ -57,6 +64,8 @@ The data loads once into memory and is cleaned there. "Now" comes from `data/met
 3. **Actions follow the FAQ rules strictly.** A reschedule needs 12 hours' notice for the old and the new time, and a student can make at most 3 a month. Times in the winter break and clashes with the student's or the mentor's other sessions are refused. Assumptions: a time without a zone is IST, a session starts between 08:00 and 21:00, and a session moves at most 30 days from its booked time (D12).
 4. **The FAQ search gives no answer rather than a wrong answer.** An entry must cover the rare words of the question. "How much does the programme cost?" gives an empty list, because no FAQ gives the fee (D10).
 5. **A rule refusal is not an access refusal.** A broken rule gives `invalid_request`, and the message names the rule. `forbidden` always means "not your student" (D13).
+
+These are the 5 most important decisions. [DECISIONS.md](DECISIONS.md) has all 15, each with its context, the options I compared and the trade-off.
 
 ## Tests
 
